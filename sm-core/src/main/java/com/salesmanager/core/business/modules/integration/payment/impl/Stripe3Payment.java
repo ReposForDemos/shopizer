@@ -234,7 +234,8 @@ public class Stripe3Payment implements PaymentModule {
 				throw te;
 			}
 
-			String amnt = productPriceUtils.getAdminFormatedAmount(store, order.getTotal());
+			// 2026-12-03 - CASTDemos - Bug #1
+			String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, order.getTotal());
 			String strAmount = String.valueOf(amnt);
 			strAmount = strAmount.replace(".","");
 
@@ -310,7 +311,8 @@ public class Stripe3Payment implements PaymentModule {
 		Transaction transaction = new Transaction();
 		try {
 			
-			String amnt = productPriceUtils.getAdminFormatedAmount(store, amount);
+			// 2026-12-03 - CASTDemos - Bug #1
+			String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, amount);
 			
 			//stripe does not support floating point
 			//so amnt * 100 or remove floating point
@@ -396,7 +398,8 @@ public class Stripe3Payment implements PaymentModule {
 
 			String trnID = transaction.getTransactionDetails().get("TRNORDERNUMBER");
 			
-			String amnt = productPriceUtils.getAdminFormatedAmount(store, amount);
+			// 2026-12-03 - CASTDemos - Bug #1
+			String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, amount);
 			
 			Stripe.apiKey = apiKey;
 			

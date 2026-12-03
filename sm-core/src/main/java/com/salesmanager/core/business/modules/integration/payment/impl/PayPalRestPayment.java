@@ -121,7 +121,8 @@ public class PayPalRestPayment implements PaymentModule {
 			// ###Amount
 			// Let's you specify a payment amount.
 			
-			String sAmount = productPriceUtils.getAdminFormatedAmount(store, amount);
+			// 2026-12-03 - CASTDemos - Bug #1
+			String sAmount = productPriceUtils.getStoreFormatedAmountWithCurrency(store, amount);
 			
 			
 			Amount amnt = new Amount();
