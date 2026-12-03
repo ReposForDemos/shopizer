@@ -288,10 +288,9 @@ public class ProductPriceUtils {
 	 * @param store
 	 * @param amount
 	 * @return String
-	 * @throws Exception
 	 */
 	// Utility
-	public String getStoreFormatedAmountWithCurrency(MerchantStore store, BigDecimal amount) throws Exception {
+	public static String getStoreFormatedAmountWithCurrency(MerchantStore store, BigDecimal amount) {
 		if (amount == null) {
 			return "";
 		}
@@ -301,7 +300,8 @@ public class ProductPriceUtils {
 
 		try {
 			currency = store.getCurrency().getCurrency();
-			locale = new Locale(store.getDefaultLanguage().getCode(), store.getCountry().getIsoCode());
+			locale = new Locale.Builder().setLanguage(store.getDefaultLanguage().getCode())
+					.setRegion(store.getCountry().getIsoCode()).build();
 		} catch (Exception e) {
 			LOGGER.error("Cannot create currency or locale instance for store " + store.getCode());
 		}
