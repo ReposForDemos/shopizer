@@ -1,0 +1,142 @@
+
+name: Demo CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+
+  # ------------------------------------------------
+  # JOB 1 - BUILD
+  # ------------------------------------------------
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Initialize build
+        run: |
+          echo "=================================="
+          echo "          BUILD STARTED"
+          echo "=================================="
+
+      - name: Compile application
+        run: |
+          echo "Compiling application..."
+          sleep 5
+          echo "Compilation successful!"
+
+      - name: Generate build artifact
+        run: |
+          mkdir -p build
+          echo "Demo application binary" > build/application.jar
+          echo "Build artifact generated."
+
+      - name: Build summary
+        run: |
+          echo "BUILD SUCCESSFUL"
+          echo "Version: 1.0.${{ github.run_number }}"
+
+  # ------------------------------------------------
+  # JOB 2 - TESTS
+  # ------------------------------------------------
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Initialize tests
+        run: |
+          echo "=================================="
+          echo "          TESTS STARTED"
+          echo "=================================="
+
+      - name: Unit tests
+        run: |
+          echo "Running unit tests..."
+          sleep 3
+          echo "Unit tests: 125 passed, 0 failed"
+
+      - name: Integration tests
+        run: |
+          echo "Running integration tests..."
+          sleep 3
+          echo "Integration tests: 42 passed, 0 failed"
+
+      - name: Test coverage
+        run: |
+          echo "Code coverage: 87.5%"
+          echo "TESTS SUCCESSFUL"
+
+  # ------------------------------------------------
+  # JOB 3 - QUALITY CHECKS
+  # ------------------------------------------------
+  quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Initialize quality checks
+        run: |
+          echo "=================================="
+          echo "       QUALITY CHECKS STARTED"
+          echo "=================================="
+
+      - name: Static code analysis
+        run: |
+          echo "Running static code analysis..."
+          sleep 3
+          echo "0 critical issues"
+          echo "2 minor code smells"
+
+      - name: Security scan
+        run: |
+          echo "Scanning dependencies..."
+          sleep 3
+          echo "No critical vulnerabilities found"
+
+      - name: Quality gate
+        run: |
+          echo "Quality Gate: PASSED"
+          echo "QUALITY CHECKS SUCCESSFUL"
+
+  # ------------------------------------------------
+  # JOB 4 - CONTAINERIZATION
+  # ------------------------------------------------
+  containerization:
+    name: Containerization
+    runs-on: ubuntu-latest
+    needs: [tests, quality]
+
+    steps:
+      - name: Initialize containerization
+        run: |
+          echo "=================================="
+          echo "      CONTAINERIZATION STARTED"
+          echo "=================================="
+
+      - name: Prepare Docker image
+        run: |
+          echo "Preparing Docker image..."
+          sleep 3
+
+      - name: Build Docker image
+        run: |
+          echo "Building Docker image..."
+          sleep 4
+          echo "Image: demo-application:1.0.${{ github.run_number }}"
+          echo "Docker image built successfully!"
+
+      - name: Containerization summary
+        run: |
+          echo "CONTAINERIZATION SUCCESSFUL"
+          echo "No image pushed to registry (demo mode)."
